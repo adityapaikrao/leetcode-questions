@@ -8,7 +8,7 @@ class Solution:
         p = ''.join(pattern)
 
         n, m = len(s), len(p)
-        # memo = {}
+        memo = {}
 
         if m == 0:
             return n == 0
@@ -37,20 +37,18 @@ class Solution:
         
         # return solve(0, 0)
 
-        dp = [[False] * (m + 1) for _ in range(n + 1)]
-        for j in range(m):
-            dp[-1][j] = all_stars[j]
-        dp[-1][m] = True
-
-
+        dp = [all_stars[j] for j in range(m)]
+        dp.append(True)
         for i in range(n - 1, -1, -1):
+            new_dp = [False] * (m + 1)
             for j in range(m - 1, -1, -1):
                 if s[i] == p[j] or p[j] == '?':
-                    dp[i][j] = dp[i + 1][j + 1]
+                    new_dp[j] = dp[j + 1]
                 else:
                     if p[j] == '*':
-                        dp[i][j] = dp[i + 1][j] or dp[i][j + 1]
+                        new_dp[j] = dp[j] or new_dp[j + 1]
+            dp = new_dp
 
-        return dp[0][0]        
+        return dp[0]     
 
             
