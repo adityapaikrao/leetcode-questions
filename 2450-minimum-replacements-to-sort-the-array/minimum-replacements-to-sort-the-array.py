@@ -1,31 +1,31 @@
 class Solution:
     def minimumReplacement(self, nums: list[int]) -> int:
         """
-        3, 9, 3
-        9 -> 6, 3 -> 3, 3, 3
-        ceil(curr / next) = 3 => 2 splits
-        max of these = curr // #nums
+        3 9 3
+          i
 
+        prev = 3
+        - need to split 6 st max(splits) <= 3 & min(splits) is as max as possible
+        -9 -> 6, 3-> 3, 3, 3 => 2 operations == 3 splits
 
+        what if 10? -> 7, 3 -> 4, 3, 3 -> 1, 3, 3, 3 or 2, 2, 3, 3
+        splits = ceil(10 // 3) = 4
+        min = 10 // 4 = 2
 
-        3, 10, 3
-        10 -> 3, 7 -> 3, 3, 4 -> 3, 3, 3, 1 => 3 splits
-        ceil(curr / next) - 1 
-        max of these = cur // nums
-
-        14 -> 3, 11 -> 3, 3, 8 -> 3, 3, 3, 5 -> 3, 3, 3, 3, 2 
-        4 splits
-        min of these cur % next
+        what if 12? -> 9, 3 -> 6, 3, 3 -> 3, 3, 3, 3
+        splits = ceil(12 / 3) = 4
+        min = 12 // 4 = 3
         """
         n = len(nums)
-        curr_max = nums[-1]
-        splits = 0
-        for i in range(n - 2, -1, -1):
-            if nums[i] > curr_max:
-                k = (nums[i] // curr_max) + (1 if nums[i] % curr_max != 0 else 0)
-                splits += k - 1
-                curr_max = nums[i] // k
+        prev = nums[-1]
+        ops = 0
+        for i in range(n - 1, -1, -1):
+            if nums[i] > prev:
+                splits = (nums[i] // prev) + (1 if nums[i] % prev else 0)
+                prev = nums[i] // splits
+                ops += (splits - 1)
             else:
-                curr_max = nums[i]
-        return splits
+                prev = nums[i]
         
+        return ops
+
