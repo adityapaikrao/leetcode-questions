@@ -1,65 +1,60 @@
 class Solution:
     def fullJustify(self, words: list[str], maxWidth: int) -> list[str]:
         """
-        This is an example of text justification
-        i
-                j
-
-        curr_len = words[i]
-        space = 0
-        while curr_len + spaces + 1 + words[j] < maxWidth:
-            - add to curr words: curr_words = [This, is, an]
-            - len += word 
-            - space += 1 
+        lines = []
+        ["This", "is", "an", "example", "of", "text", "justification."]
+          j                      i
         
-        normal line i.e j != len(words):
-            space_len = (max_width - curr_len) // space
-            extra_space = (max_width - curr_len) % space
-            for each word:
-                line += word
-                if not last word:
-                    line += " " * space_len
-                    if extra_space:
-                        line += " "
-                        extra_space -= 1
-        last_line:
-            line = " ".join(words)
-            line += " " * (max_width - curr_len)
+        len = 4 
+        spaces = 1
 
-        maxwidth = 16
+        - try fitting in word + spae until we can 
+            - track curr_len & curr_spaces used
+            - remaining = maxWidth - len - spaces
+        
+        - if last line:
+            line = words with one space
+        - else:
+            - each space = remaining // spaces
+            - extra_spaces = remaining % spaces
+            add word + space + extra_space 
 
-        - spaces = maxwidth - chars = 16 - 8 = 8
-        - each space = 4 chars long
-        example
         """
+        n = len(words)
         i = 0
         lines = []
-        while i < len(words):
+
+        while i < n:
             curr_len = len(words[i])
+            spaces = 0
             j = i + 1
-            curr_space = 0
-            while j < len(words) and curr_len + curr_space + 1 + len(words[j]) <= maxWidth:
+            # print(f"i: {i}, j: {i + 1}, curr len: {curr_len}, spaces: {spaces}")
+            while j < len(words) and curr_len + spaces + 1 + len(words[j]) <= maxWidth:
+                # print(f"i: {i}, j: {i + 1}, curr len: {curr_len}, spaces: {spaces}")
                 curr_len += len(words[j])
-                curr_space += 1
+                spaces += 1
                 j += 1
             
-            line = ""
-            if j != len(words) and curr_space > 0:
-                space_len = (maxWidth - curr_len) // curr_space
-                extra_space = (maxWidth - curr_len) % curr_space
+            if j == len(words) or j == i + 1:
+                line = " ".join(words[i:j])
+                line += " " * (maxWidth - len(line))
+                lines.append(line)
+            else:
+                remaining = maxWidth - curr_len
+                space_len = remaining // spaces
+                extra_space = remaining % spaces
+
+                line = ''
+                # print(i, j, space_len, extra_space)
                 for k in range(i, j):
                     line += words[k]
-                    if k < j - 1:
+                    if k != j - 1:
                         line += " " * space_len
                         if extra_space:
                             line += " "
                             extra_space -= 1
-            else:
-                line = " ".join(words[k] for k in range(i, j))
-                extra_space = maxWidth - curr_len - curr_space
-                line += " " * extra_space
-
-            lines.append(line)
+                lines.append(line)
             i = j
+        
         return lines
-                    
+                            
