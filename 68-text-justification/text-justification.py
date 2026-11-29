@@ -1,25 +1,5 @@
 class Solution:
     def fullJustify(self, words: list[str], maxWidth: int) -> list[str]:
-        """
-        lines = []
-        ["This", "is", "an", "example", "of", "text", "justification."]
-          j                      i
-        
-        len = 4 
-        spaces = 1
-
-        - try fitting in word + spae until we can 
-            - track curr_len & curr_spaces used
-            - remaining = maxWidth - len - spaces
-        
-        - if last line:
-            line = words with one space
-        - else:
-            - each space = remaining // spaces
-            - extra_spaces = remaining % spaces
-            add word + space + extra_space 
-
-        """
         n = len(words)
         i = 0
         lines = []
