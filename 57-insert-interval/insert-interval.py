@@ -1,41 +1,19 @@
 class Solution:
-    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
+    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:
         n = len(intervals)
         i = 0
-        while i < n:
-            if intervals[i][0] > newInterval[1]:
-                # print("cond2")
-                new_intervals = intervals[:i]
-                new_intervals.append(newInterval)
-                new_intervals.extend(intervals[i:])
-                return new_intervals
-            if intervals[i][1] >= newInterval[0]:
-                # print(f"cond1 {intervals[i]} && {newInterval}")
-                intervals[i][1] = max(intervals[i][1], newInterval[1])
-                intervals[i][0] = min(intervals[i][0], newInterval[0])
-                break
+        result = []
+        start, end = newInterval
+
+        while i < n and intervals[i][1] < start:
+            result.append(intervals[i])
             i += 1
         
-        # print(intervals)
-        if i == n:
-            intervals.append(newInterval)
-            return intervals
-        else:
-            j = i 
-            while j < n and intervals[j][0] <= intervals[i][1]:
-                intervals[i][1] = max(intervals[i][1], intervals[j][1])
-                j += 1
-            # print(f"j: {j} && {intervals[j]}")
-            new_intervals = intervals[:i+1]
-            new_intervals.extend(intervals[j:])
+        while i < n and intervals[i][0] <= end:
+            start = min(intervals[i][0], start)
+            end = max(intervals[i][1], end)
+            i += 1
         
-            return new_intervals
-                
-            
-
-            
-            
-
-        
-            
-            
+        result.append([start, end])
+        result.extend(intervals[i:])
+        return result
