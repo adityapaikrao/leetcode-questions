@@ -1,30 +1,34 @@
 class Solution:
-    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:
+    def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:
         """
-        [1,2] [1,3] [2,3], [3, 4]
-        
-        0 -> 1
-        1 -> 0, 2
-        2 -> 1
-        3 -> 
-        """
-        if len(intervals) <= 1:
-            return 0
+        [1, 2] [1, 3], [2, 3], [3, 4]
 
+        [1, 7] [2, 3] [3, 4] [4, 5]
+                              i
+            
+        prev = 4
+        removals = 1
+        if no overlap:
+            prev = i.end
+            i++
+        else:
+            removals++
+            prev = min(prev.end & curr.end)
+            i++
+
+        - remove one which has the lesser end value
+        """
         intervals.sort()
-        count = 0
+        n = len(intervals)
+        removals = 0
 
-        i = 0
-        for j in range(1, len(intervals)):
-            if intervals[i][1] > intervals[j][0]:
-                # overlap
-                if intervals[i][1] > intervals[j][1]:
-                    # remove the ith intervals since it has a later end time
-                    i = j
-                    count += 1
-                else:
-                    count += 1
+        prev = intervals[0][1]
+        for i in range(1, n):
+            if intervals[i][0] >= prev:
+                prev = intervals[i][1]
             else:
-                i = j
+                removals += 1
+                prev = min(intervals[i][1], prev)
         
-        return count
+        return removals
+
